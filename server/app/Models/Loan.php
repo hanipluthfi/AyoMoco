@@ -2,31 +2,26 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Loan extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
+        'user_id',
         'member_id',
         'loan_code',
         'loan_date',
+        'borrowed_at',
         'due_date',
+        'returned_at',
         'status',
-        'approved_by',
-        'approved_at',
         'notes',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'loan_date' => 'date',
-            'due_date' => 'date',
-            'approved_at' => 'datetime',
-        ];
-    }
 
     public function member(): BelongsTo
     {
@@ -36,15 +31,5 @@ class Loan extends Model
     public function details(): HasMany
     {
         return $this->hasMany(LoanDetail::class);
-    }
-
-    public function returns(): HasMany
-    {
-        return $this->hasMany(LoanReturn::class);
-    }
-
-    public function approver(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'approved_by');
     }
 }

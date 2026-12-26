@@ -1,19 +1,18 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\BookApiController;
+use App\Http\Controllers\Api\CategoryApiController;
+use App\Http\Controllers\Api\MemberApiController;
+use App\Http\Controllers\Api\LoanApiController;
+use App\Http\Controllers\Api\LoanReturnApiController;
 
-// Tes koneksi API
-Route::get('/test', function () {
-    return response()->json([
-        'success' => true,
-        'message' => 'API AYOMOCO berhasil terhubung!',
-    ]);
-});
-
-// API kategori
-Route::get('/categories', [BookApiController::class, 'categories']);
-
-// API CRUD buku
 Route::apiResource('books', BookApiController::class);
+Route::apiResource('categories', CategoryApiController::class);
+Route::apiResource('members', MemberApiController::class);
+
+Route::apiResource('loans', LoanApiController::class)->except(['update']);
+Route::post('loans/{loan}/return', [LoanApiController::class, 'returnBook']);
+
+Route::get('loan-returns', [LoanReturnApiController::class, 'index']);
+Route::get('returns', [LoanReturnApiController::class, 'index']);
